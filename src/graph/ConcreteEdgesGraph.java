@@ -41,16 +41,12 @@ public class ConcreteEdgesGraph implements Graph<String> {
     private void checkRep() {
         assert vertices != null && edges != null;
         assert !vertices.contains(null);
-        for (int i = 0; i < edges.size(); i++) {
-            Edge e = edges.get(i);
+        Set<List<String>> seen = new HashSet<>();
+        for (Edge e : edges) {
             assert e != null;
             assert vertices.contains(e.getSource()) && vertices.contains(e.getTarget());
             assert e.getWeight() > 0;
-            for (int j = i + 1; j < edges.size(); j++) {
-                Edge other = edges.get(j);
-                assert !(e.getSource().equals(other.getSource())
-                        && e.getTarget().equals(other.getTarget()));
-            }
+            assert seen.add(List.of(e.getSource(), e.getTarget()));
         }
     }
 
